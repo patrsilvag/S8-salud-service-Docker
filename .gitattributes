@@ -1,0 +1,23 @@
+/mvnw text eol=lf
+*.cmd text eol=crlf
+
+# Builds y cachés
+/target
+
+
+# SCM / IDE
+/.git
+.gitignore
+/.idea
+/.vscode
+*.iml
+
+
+# Secretos/local
+/wallet
+.env
+
+
+# Misceláneos
+**/*.log
+.DS_Store

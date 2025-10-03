@@ -1,0 +1,19 @@
+services:
+  salud-service:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: salud-service:0.0.1
+    ports:
+      - "8081:8081"
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+      SPRING_DATASOURCE_URL: "jdbc:oracle:thin:@bdprueba_medium?TNS_ADMIN=/opt/oracle/wallet"
+      DB_USERNAME: ${DB_USERNAME}
+      DB_PASSWORD: ${DB_PASSWORD}
+      # Refuerzo para que el driver no mire C:\...
+      TNS_ADMIN: "/opt/oracle/wallet"
+      JAVA_TOOL_OPTIONS: "-Doracle.net.tns_admin=/opt/oracle/wallet -Doracle.net.wallet_location=(SOURCE=(METHOD=FILE)(METHOD_DATA=(DIRECTORY=/opt/oracle/wallet)))"
+    volumes:
+      - ./wallet:/opt/oracle/wallet:ro
+    restart: unless-stopped
